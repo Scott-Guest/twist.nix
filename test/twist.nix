@@ -26,6 +26,10 @@
       name = "melpa";
       type = "melpa";
       path = inputs.melpa.outPath + "/recipes";
+      # Pure source of version + packageRequires for MELPA packages, so
+      # transitive deps can be walked without fetching package sources at
+      # evaluation time. Eliminates the two-pass bootstrap.
+      archive-contents-path = inputs.melpa-archive.outPath;
     }
     {
       type = "elpa";

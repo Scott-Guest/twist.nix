@@ -5,11 +5,11 @@
         "fromElisp": "fromElisp"
       },
       "locked": {
-        "lastModified": 1741687420,
-        "narHash": "sha256-tWPUfH3hCpB6g7a+0AK3lLYnhKgCxry5+pxNKZ2rQoY=",
+        "lastModified": 1763784882,
+        "narHash": "sha256-ZaGDaT7hKNFh/RwT0YZqWL9AzFjRgpUPGGYbVVHJ4PM=",
         "owner": "emacs-twist",
         "repo": "elisp-helpers",
-        "rev": "dd91691d642188f857e3fc3fec3e16719810e6d2",
+        "rev": "6126c7bb179b13442c86e6f5ee9ff7b0c4837e53",
         "type": "github"
       },
       "original": {
@@ -471,7 +471,7 @@
     "gnu-elpa-archive": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-KCimBa+8KsWS015lr/Css+BWAmZvuUwenFT06amPON4=",
+        "narHash": "sha256-r3zv5/QFs0Opd0hFNjXuCbLzGPopHclTy5R3YCJNOCM=",
         "type": "file",
         "url": "https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/gnu/archive-contents"
       },
@@ -501,17 +501,29 @@
     "melpa": {
       "flake": false,
       "locked": {
-        "lastModified": 1751900551,
-        "narHash": "sha256-p7hGdQVzzPUKAUPkCf7VjT1N+JAweFQksdN0Fx284Jk=",
+        "lastModified": 1778538015,
+        "narHash": "sha256-cWC4ZYOLGK38OMzekrUzdgxWaUdcBxAlnHKNyq2Pph4=",
         "owner": "melpa",
         "repo": "melpa",
-        "rev": "544e3cd5c82fa5b86d3596b9ae934c6e6fc56d97",
+        "rev": "b8bb0d76e4f23f7255a45360f2a89c5563fd7ed2",
         "type": "github"
       },
       "original": {
         "owner": "melpa",
         "repo": "melpa",
         "type": "github"
+      }
+    },
+    "melpa-archive": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-RTQAD+/7Wz8ZwZNdLPeAVMjTCZ5jYkWWsAav8SJ6qKw=",
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/melpa/archive-contents"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/melpa/archive-contents"
       }
     },
     "nixpkgs": {
@@ -617,6 +629,7 @@
         "gnu-elpa-archive": "gnu-elpa-archive",
         "home-manager": "home-manager",
         "melpa": "melpa",
+        "melpa-archive": "melpa-archive",
         "nixpkgs": "nixpkgs_4",
         "nongnu": "nongnu",
         "systems": "systems_2",
@@ -658,12 +671,9 @@
         "elisp-helpers": "elisp-helpers"
       },
       "locked": {
-        "lastModified": 1751972120,
-        "narHash": "sha256-IKFnatzjqtAvUPhuH05zMEfPKjmkXOr3Z56Jn7RhoNc=",
-        "owner": "emacs-twist",
-        "repo": "twist.nix",
-        "rev": "ff25ed951277418718df00157441a3532f5186d4",
-        "type": "github"
+        "narHash": "sha256-mUSeqwCKPgP/AwkNLyOiJbxE2l5ywymhIbFZG61NE4A=",
+        "path": "/home/sguest/src/github.com/emacs-twist/twist.nix",
+        "type": "path"
       },
       "original": {
         "owner": "emacs-twist",

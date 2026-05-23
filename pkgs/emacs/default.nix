@@ -151,6 +151,23 @@ in
     generateLockFiles = self.callPackage ./lock { };
 
     excludeLocalPackages = attrs: removeAttrs attrs localPackages;
+
+    # Build a lock-source derivation in either "lock" or "update" mode. The
+    # difference is in how `archive.nix` resolves entries: "lock" carries
+    # narHashes from the existing archive.lock where the URL hasn't changed
+    # (so it's mostly free to rebuild), while "update" forces a refetch of
+    # every archive entry. Either way, evaluating the derivation is pure;
+    # the network access happens at build time.
+    mkLockSrc = {
+      mode,
+      flakeNix,
+    }: generateLockFiles.mkSrc {
+      packageInputs =
+        excludeLocalPackages (enumerateConcretePackageSet mode explicitPackages);
+      inherit flakeNix;
+      archiveLock = true;
+      metadataJson = persistMetadata;
+    };
   in {
     inherit lib;
     emacs = emacsPackage;
@@ -229,44 +246,40 @@ in
     inherit (self.emacsWrapper) name type outputName outPath drvPath;
 
     # A package/derivation for a command that accepts a directory as an argument
-    # and write lock files to it
-    generateLockDir =
-      (generateLockFiles {
-        packageInputs =
-          excludeLocalPackages (enumerateConcretePackageSet "update" explicitPackages);
+    # and writes lock files to it.
+    generateLockDir = generateLockFiles.mkWriterScript {
+      src = mkLockSrc {
+        mode = "update";
         flakeNix = true;
-        archiveLock = true;
-        metadataJson = persistMetadata;
-      })
-      .writerScript {inherit postCommandOnGeneratingLockDir;};
+      };
+      inherit postCommandOnGeneratingLockDir;
+    };
 
+    # Build flake-output `apps` for bootstrapping and refreshing the lock
+    # directory. `apps.lock.program` is `${lockSrc}/bin/...` style — standard
+    # Nix antiquotation — so evaluation only computes drvPaths and `nix flake
+    # check` stays pure. The build of `lockSrc`/`updateSrc` is deferred until
+    # the user actually runs the app, and is impure (network) only when there
+    # are new archive entries that need their narHash computed.
     makeApps = {lockDirName}: {
-      # Generate flake.nix and archive.lock with a complete package set. You
-      # have to run `nix flake lock`` in the target directory to update
-      # flake.lock.
-      lock =
-        (generateLockFiles
-          {
-            packageInputs =
-              excludeLocalPackages (enumerateConcretePackageSet "lock" explicitPackages);
-            flakeNix = true;
-            archiveLock = true;
-            metadataJson = persistMetadata;
-            postCommand = "nix flake lock";
-          })
-        .asAppWritingToRelativeDir
-        lockDirName;
+      # Generate flake.nix and archive.lock with a complete package set, then
+      # populate flake.lock by running `nix flake lock` in the target directory.
+      lock = generateLockFiles.mkApp {
+        outDir = lockDirName;
+        srcDrv = mkLockSrc {
+          mode = "lock";
+          flakeNix = true;
+        };
+        postCommand = "nix flake lock";
+      };
 
-      # Generate archive.lock with latest packages from ELPA package archives
-      update =
-        (generateLockFiles
-          {
-            packageInputs =
-              excludeLocalPackages (enumerateConcretePackageSet "update" explicitPackages);
-            archiveLock = true;
-            metadataJson = persistMetadata;
-          })
-        .asAppWritingToRelativeDir
-        lockDirName;
+      # Generate archive.lock with latest packages from ELPA package archives.
+      update = generateLockFiles.mkApp {
+        outDir = lockDirName;
+        srcDrv = mkLockSrc {
+          mode = "update";
+          flakeNix = false;
+        };
+      };
     };
   })

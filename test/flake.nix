@@ -33,6 +33,10 @@
       url = "file+https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/gnu/archive-contents";
       flake = false;
     };
+    melpa-archive = {
+      url = "file+https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/melpa/archive-contents";
+      flake = false;
+    };
 
     emacs-ci.url = "github:purcell/nix-emacs-ci";
     emacs-builtins.url = "github:emacs-twist/emacs-builtins";

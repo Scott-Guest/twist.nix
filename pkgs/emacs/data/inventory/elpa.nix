@@ -82,22 +82,24 @@ with builtins;
       self:
         {
           doTangle = true;
+          # Locked → pure `fetchTree`. Unlocked + build mode → fall back to
+          # impure fetch (requires `--impure`). Unlocked + lock/update →
+          # `null` so eval stays pure. See melpa.nix for the same pattern.
           src =
             if hasAttr ename flakeLockData
             then fetchTree flakeLockData.${ename}
-            else
-              (
-                if mode == "build"
-                then trace
-                else traceVerbose
-              )
+            else if mode == "build"
+            then
+              (if mode == "build" then trace else traceVerbose)
               "Impure input for package ${ename} (in elpa.nix): ${toJSON self.origin}"
-              (fetchTree self.origin);
+              (fetchTree self.origin)
+            else null;
           origin = lib.flakeRefAttrsFromElpaAttrs {preferReleaseBranch = true;} entry;
           inventory = inventory // {inherit entry;};
 
           # FIXME: I don't exactly understand how the specs of ELPA work.
           files =
+            if self.src == null then null else
             lib.pipe
             (
               (

@@ -130,4 +130,11 @@ in
     readPackageArchiveContentsPath = import ./elisp/readArchiveContentsPath.nix {
       inherit lib fromElisp;
     };
+
+    # Specialised reader for MELPA's archive-contents that avoids `fromElisp`.
+    # Needed because MELPA's archive-contents is ~13× larger than GNU ELPA's
+    # and `fromElisp`'s recursive parser overflows the evaluator stack on it.
+    readMelpaArchiveContentsPath = import ./elisp/readMelpaArchiveContentsPath.nix {
+      inherit lib;
+    };
   }

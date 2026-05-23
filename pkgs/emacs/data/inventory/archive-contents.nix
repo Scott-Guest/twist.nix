@@ -13,7 +13,7 @@ let
   fromEntry =
     elpaType: ename: value:
     let
-      locked = flakeLockData.${ename};
+      locked = flakeLockData.${ename} or null;
 
       impure = {
         type =
@@ -40,25 +40,46 @@ let
         ];
       };
 
+      # In "update" mode, we deliberately want fresh upstream URLs. In other
+      # modes, we prefer the locked origin (so `fetchTree` is pure). The
+      # carried `locked` value, when present, already includes `narHash`.
       origin =
         if mode == "update" then
           impure
-        else if hasAttr ename flakeLockData then
+        else if locked != null then
           locked
         else
           impure;
     in
     {
+      # Locked → pure `fetchTree`. Unlocked + build mode → impure fallback
+      # (requires `--impure`). Unlocked + lock/update → null so eval stays
+      # pure. See melpa.nix for the same pattern.
       src =
-        if hasAttr "narHash" origin then
+        if origin ? narHash then
           fetchTree origin
-        else
+        else if mode == "build" then
           (if mode == "build" then trace else traceVerbose)
-            "Impure input for package ${ename} (in archive-contents.nix): ${toJSON impure}"
-            fetchTree
-            origin;
+            "Impure input for package ${ename} (in archive-contents.nix): ${toJSON origin}"
+            (fetchTree origin)
+        else
+          null;
 
       origin = lib.filterAttrs (name: _: name != "narHash" && name != "lastModified") origin;
+
+      # Version and packageRequires come directly from the parsed
+      # archive-contents data — both fully pure — so `package.nix`'s fallback
+      # chains short-circuit before they would otherwise reach `readFile
+      # self.src/...` (which would force a fetchTree).
+      version = versionString (elemAt value 0);
+
+      packageRequires = lib.pipe (elemAt value 1) [
+        (map (ys: {
+          name = elemAt ys 0;
+          value = versionString (elemAt ys 1);
+        }))
+        listToAttrs
+      ];
 
       inventory = {
         inherit path base-url;

@@ -26,19 +26,31 @@ in
       else if isFunction mkAttrs
       then mkAttrs self
       else throw "Unsupported type: ${toJSON mkAttrs}";
-    pkgFiles = lib.pipe self.files [
-      attrNames
-      (filter (filename: baseNameOf filename == ename + "-pkg.el"))
-    ];
+    # Inventories set `attrs.src = null` when the package is unpinned, so we
+    # don't force `fetchTree` on an unlocked input at evaluation time. Many
+    # derived fields (headers, files, …) need to read the source, so we
+    # cascade `null` through to them too. `filterAttrs (_: v: v != null)` in
+    # `getPackageData'` then drops the null fields from the package data,
+    # which is enough to keep `nix flake check` pure when lock files are
+    # complete.
+    hasSrc = (attrs ? src) && (attrs.src != null);
+    pkgFiles =
+      if !hasSrc
+      then []
+      else lib.pipe self.files [
+        attrNames
+        (filter (filename: baseNameOf filename == ename + "-pkg.el"))
+      ];
     pkgFile =
-      if length pkgFiles != 0
+      if !hasSrc
+      then null
+      else if length pkgFiles != 0
       then self.src + "/${head pkgFiles}"
       else self.src + "/${ename}-pkg.el";
     #  OPTIMIZE: Reduce filesystem access
     hasPkgFile =
-      length pkgFiles
-      != 0
-      || pathExists pkgFile;
+      hasSrc
+      && (length pkgFiles != 0 || pathExists pkgFile);
     packageDesc =
       # If the package description does not specify dependencies,
       # packageRequires attribute will be null, so remove the attribute.
@@ -52,7 +64,7 @@ in
       else {};
 
     metadata =
-      if hasAttr ename cachedMetadata && cachedMetadata.${ename}.narHash == (self.src.narHash or null)
+      if hasSrc && hasAttr ename cachedMetadata && cachedMetadata.${ename}.narHash == (self.src.narHash or null)
       then cachedMetadata.${ename}
       else {};
 
@@ -62,17 +74,20 @@ in
     # effectively prevents you from adding elisp packages directly to the flake
     # outputs.
     headers =
-      lib.parseElispHeaders
-      (
-        # Add support for an option to remove IFD.
-        if self.mainIsAscii or defaultMainIsAscii
-        then builtins.readFile (self.src + "/${self.mainFile}")
-        else
-          (lib.readFirstBytes
-            # magit.el has a relatively long header, so other libraries would be shorter.
-            1500
-            (self.src + "/${self.mainFile}"))
-      );
+      if !hasSrc
+      then {}
+      else
+        lib.parseElispHeaders
+        (
+          # Add support for an option to remove IFD.
+          if self.mainIsAscii or defaultMainIsAscii
+          then builtins.readFile (self.src + "/${self.mainFile}")
+          else
+            (lib.readFirstBytes
+              # magit.el has a relatively long header, so other libraries would be shorter.
+              1500
+              (self.src + "/${self.mainFile}"))
+        );
   in
     lib.getAttrs
     (filter (name: hasAttr name attrs) [
@@ -87,10 +102,12 @@ in
       inherit ename;
       inherit (attrs) inventory doTangle;
       src =
-        # If the source if a single-file archive from ELPA or MELPA, src will be
+        if !hasSrc
+        then null
+        # If the source is a single-file archive from ELPA or MELPA, src will be
         # a file, and not a directory, so the file should be put in a directory.
-        if ( attrs.inventory.type == "archive" && attrs.archive.type == "file" ) ||
-           ( attrs.inventory.type == "archive-contents" && attrs.origin.type == "file" )
+        else if ( attrs.inventory.type == "archive" && attrs.archive.type == "file" ) ||
+                ( attrs.inventory.type == "archive-contents" && attrs.origin.type == "file" )
         then
           linkFarm (ename + ".el") [
             {
@@ -100,7 +117,15 @@ in
           ]
         else attrs.src;
 
-      files = attrs.files or (lib.expandMelpaRecipeFiles self.src null);
+      # `files` stays an attrset (empty when no src) so user-supplied
+      # `inputOverrides` that do `removeAttrs super.files [...]` continue to
+      # work for packages that happen to be evaluated without a source (e.g.
+      # in lock/update mode for inventories that don't pin sources at eval
+      # time).
+      files =
+        if !hasSrc
+        then {}
+        else attrs.files or (lib.expandMelpaRecipeFiles self.src null);
 
       lispFiles = lib.pipe self.files [
         # Some packages contain contributing files in a subdirectory. See slime,
@@ -114,20 +139,16 @@ in
         (filter (filename: !(lib.hasSuffix "-pkg.el" filename || lib.hasPrefix "." filename)))
       ];
 
+      # `null` (rather than `throw`) when the package has no source yet, so
+      # `filterAttrs (_: v: v != null)` in `getPackageData'` drops it.
+      # Build mode always has a source, so it falls through to the normal
+      # branch.
       mainFile =
-        attrs.mainFile or (lib.findFirst
+        if !hasSrc || self.lispFiles == []
+        then null
+        else attrs.mainFile or (lib.findFirst
           (file: baseNameOf file == ename + ".el")
-          (
-            if length self.lispFiles > 0
-            then head self.lispFiles
-            else
-              throw ''
-                Package ${ename} contains no *.el file.
-                Check the contents in the store: ${self.src}
-                Files: ${toJSON self.lispFiles}
-                Entry: ${toJSON attrs.inventory}
-              ''
-          )
+          (head self.lispFiles)
           self.lispFiles);
 
       # TODO: Check https://github.com/melpa/melpa/issues/2955 on the right versioning scheme

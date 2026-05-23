@@ -16,14 +16,27 @@
         "type": "github"
       }
     },
+    "bbdb": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1698051791,
+        "narHash": "sha256-PvuR28XjiF+CnQHECAU4C+aI9rBmna00n3zELbZ3ZIA=",
+        "type": "tarball",
+        "url": "https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/gnu/bbdb-3.2.2.4.tar"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/gnu/bbdb-3.2.2.4.tar"
+      }
+    },
     "compat": {
       "flake": false,
       "locked": {
-        "lastModified": 1738070327,
-        "narHash": "sha256-1GtZMz6fk973MB3X3AtQj0n6zanKcz5fDGpi89rGzj0=",
+        "lastModified": 1777842992,
+        "narHash": "sha256-gLfQ48nMw5ZCZ6tUT95iszqMIjcUimpkjCVJ4ptVx9s=",
         "owner": "emacs-compat",
         "repo": "compat",
-        "rev": "bfc0a46098be2dcaad0518ec200ff5a2be5cc9bb",
+        "rev": "b5b48183689b536f72b1214106afeabc465da9d4",
         "type": "github"
       },
       "original": {
@@ -32,14 +45,30 @@
         "type": "github"
       }
     },
+    "cond-let": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1778519425,
+        "narHash": "sha256-UeYuIXQfw74aIOyNt3712W53mJYwVkxdyShZzS0SoW8=",
+        "owner": "tarsius",
+        "repo": "cond-let",
+        "rev": "1804968192961aaa663c7b77a8a93d169f709094",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tarsius",
+        "repo": "cond-let",
+        "type": "github"
+      }
+    },
     "consult": {
       "flake": false,
       "locked": {
-        "lastModified": 1738085430,
-        "narHash": "sha256-MJjKuavbkH2FweIjtNs0LAd0ZZWq5GiwA0w8RoVoPis=",
+        "lastModified": 1778096567,
+        "narHash": "sha256-FCJtk/0hLugX1TgTp4rhfe9IJuEtn1tV05a9eRWKmrw=",
         "owner": "minad",
         "repo": "consult",
-        "rev": "5b0c682d7092e02a0e8e0f047370be8c61ad3b4e",
+        "rev": "c62e767869d640cf19c99401562f906cb20c9c55",
         "type": "github"
       },
       "original": {
@@ -51,11 +80,11 @@
     "dash": {
       "flake": false,
       "locked": {
-        "lastModified": 1715347628,
-        "narHash": "sha256-at42NCcdF9g7a55asnOCSqsvG+XhWuvVsHFT6kU9f9o=",
+        "lastModified": 1771681581,
+        "narHash": "sha256-VkBJAX1zPjQ0tH3nVSmMH5veOaQl1fgtzWIi4BN0v5A=",
         "owner": "magnars",
         "repo": "dash.el",
-        "rev": "1de9dcb83eacfb162b6d9a118a4770b1281bcd84",
+        "rev": "d3a84021dbe48dba63b52ef7665651e0cf02e915",
         "type": "github"
       },
       "original": {
@@ -64,14 +93,27 @@
         "type": "github"
       }
     },
+    "dict-tree": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1697403832,
+        "narHash": "sha256-ydD8+1MpaKhMAM0/1U8pylr7dSDjOFSRkKB6I2+Xywg=",
+        "type": "tarball",
+        "url": "https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/gnu/dict-tree-0.17.tar"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/gnu/dict-tree-0.17.tar"
+      }
+    },
     "doom-themes": {
       "flake": false,
       "locked": {
-        "lastModified": 1736705570,
-        "narHash": "sha256-B+hUvTsD/Rg2VzsjOczB+FkIhzYAo9IUJueqIUgZBds=",
+        "lastModified": 1768692234,
+        "narHash": "sha256-tGXCtBdNA1iruXiDOglK5eON+vHMfbBmV2PaEKuZFd8=",
         "owner": "doomemacs",
         "repo": "themes",
-        "rev": "e506a8724156da3b1e62cb8136265e9705549d04",
+        "rev": "53645a905dfb3055db52f5d418d5ef612027e062",
         "type": "github"
       },
       "original": {
@@ -96,47 +138,72 @@
         "type": "github"
       }
     },
-    "git-commit": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1725147338,
-        "narHash": "sha256-UWZehIqeHp41b93jwqfAjeKZRuv99AJQu2GP2yGSKQo=",
-        "owner": "magit",
-        "repo": "magit",
-        "rev": "9be8a4ab7a7dc6f34615f1011e8da263651c8f87",
-        "type": "github"
-      },
-      "original": {
-        "owner": "magit",
-        "ref": "legacy-stub",
-        "repo": "magit",
-        "type": "github"
-      }
-    },
     "google-translate": {
       "flake": false,
       "locked": {
-        "lastModified": 1736921359,
-        "narHash": "sha256-/XUH8Tbp/5ftncod+5MdwPzRJe+XIQXsXkZEjFdGCbw=",
+        "lastModified": 1776562440,
+        "narHash": "sha256-U8+RFWwj6RVcJZo1om+nxtu3V/v/kPubjvZoXV0QkQE=",
         "owner": "atykhonov",
         "repo": "google-translate",
-        "rev": "e84599df7c70870b33dd6c902b527d7f78310815",
+        "rev": "47c5719b7dd51a37a6ad270489738187a436d920",
         "type": "github"
       },
       "original": {
         "owner": "atykhonov",
         "repo": "google-translate",
+        "type": "github"
+      }
+    },
+    "heap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1711877323,
+        "narHash": "sha256-LlBUyzpVQ6EkuiNjxhcURCH5v34KZ2Jbp48kBYnUEMg=",
+        "type": "tarball",
+        "url": "https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/gnu/heap-0.5.tar"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/gnu/heap-0.5.tar"
+      }
+    },
+    "ivy": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1743282211,
+        "narHash": "sha256-EBsRqOZS1j5ZJYwFeFMhzpUsHZOfM8A1bmIOZwrcv6A=",
+        "type": "tarball",
+        "url": "https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/gnu/ivy-0.15.1.tar"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/gnu/ivy-0.15.1.tar"
+      }
+    },
+    "llama": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1778233774,
+        "narHash": "sha256-ED8WqlETV1jrkae25wCRo8fPFVhZIIRQ3VGxo0tfmXQ=",
+        "owner": "tarsius",
+        "repo": "llama",
+        "rev": "e6d2127c12d43a923b86341cb160c8c23c3a2e0d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tarsius",
+        "repo": "llama",
         "type": "github"
       }
     },
     "magit": {
       "flake": false,
       "locked": {
-        "lastModified": 1738842782,
-        "narHash": "sha256-DhZsbgwduFxtgZ1w/12tX8Jj/bQAm/vAEagbuLNCTD0=",
+        "lastModified": 1778507985,
+        "narHash": "sha256-MdVS3hxKlGUpEroZJCeq1ZU4Pc5cOFGSh63ppLcYiXY=",
         "owner": "magit",
         "repo": "magit",
-        "rev": "103e7d47e61f20f4c128bed37d07a3a8ba9806cf",
+        "rev": "acc4b3f4336dc6ca0d8c77b6d9758f4031705757",
         "type": "github"
       },
       "original": {
@@ -148,11 +215,11 @@
     "magit-section": {
       "flake": false,
       "locked": {
-        "lastModified": 1738842782,
-        "narHash": "sha256-DhZsbgwduFxtgZ1w/12tX8Jj/bQAm/vAEagbuLNCTD0=",
+        "lastModified": 1778507985,
+        "narHash": "sha256-MdVS3hxKlGUpEroZJCeq1ZU4Pc5cOFGSh63ppLcYiXY=",
         "owner": "magit",
         "repo": "magit",
-        "rev": "103e7d47e61f20f4c128bed37d07a3a8ba9806cf",
+        "rev": "acc4b3f4336dc6ca0d8c77b6d9758f4031705757",
         "type": "github"
       },
       "original": {
@@ -164,11 +231,11 @@
     "org-transclusion": {
       "flake": false,
       "locked": {
-        "lastModified": 1737316616,
-        "narHash": "sha256-uU+Vi+wlps+dvNT7elb2ax1opiLUw0cuyju9R+hjEAo=",
+        "lastModified": 1776420198,
+        "narHash": "sha256-LA/j1j5+e0jUo4DYqocROB1oLJVEPrHBsSow8/sc1lQ=",
         "owner": "nobiot",
         "repo": "org-transclusion",
-        "rev": "e9728b0b14b5c2e5d3b68af98f772ed99e136b48",
+        "rev": "feda2f03db0b86bbcf109dbf729a1eee43dedbb3",
         "type": "github"
       },
       "original": {
@@ -180,17 +247,30 @@
     "popup": {
       "flake": false,
       "locked": {
-        "lastModified": 1735721008,
-        "narHash": "sha256-vY6r6uhPMMRG5ZjKB30rZuHPbpiebHLQnXYy1xjP8NY=",
+        "lastModified": 1767198153,
+        "narHash": "sha256-dx0XD12aRxB9ipzjiwF9SpcXpo/3TF77DQNZkJwo80U=",
         "owner": "auto-complete",
         "repo": "popup-el",
-        "rev": "7a05700a37aae66d2b24f0cd8851f65383a5cf96",
+        "rev": "45a0b759076ce4139aba36dde0a2904136282e73",
         "type": "github"
       },
       "original": {
         "owner": "auto-complete",
         "repo": "popup-el",
         "type": "github"
+      }
+    },
+    "queue": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1711878711,
+        "narHash": "sha256-l1a18KhqXRtir2NSDVEY4yWGoUl97Vo9CvD1T9Jpw/Q=",
+        "type": "tarball",
+        "url": "https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/gnu/queue-0.2.tar"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/gnu/queue-0.2.tar"
       }
     },
     "refactor": {
@@ -212,39 +292,72 @@
     "root": {
       "inputs": {
         "async": "async",
+        "bbdb": "bbdb",
         "compat": "compat",
+        "cond-let": "cond-let",
         "consult": "consult",
         "dash": "dash",
+        "dict-tree": "dict-tree",
         "doom-themes": "doom-themes",
         "drag-stuff": "drag-stuff",
-        "git-commit": "git-commit",
         "google-translate": "google-translate",
+        "heap": "heap",
+        "ivy": "ivy",
+        "llama": "llama",
         "magit": "magit",
         "magit-section": "magit-section",
         "org-transclusion": "org-transclusion",
         "popup": "popup",
+        "queue": "queue",
         "refactor": "refactor",
+        "tNFA": "tNFA",
         "tramp": "tramp",
+        "trie": "trie",
         "undo-tree": "undo-tree",
         "vertico": "vertico",
         "with-editor": "with-editor"
       }
     },
+    "tNFA": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-ASFlaAupNzeXOXUgKO2wbysHCt3G2M7N5HAPBYgw+9U=",
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/gnu/tNFA-0.1.1.el"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/gnu/tNFA-0.1.1.el"
+      }
+    },
     "tramp": {
       "flake": false,
       "locked": {
-        "lastModified": 1738225436,
-        "narHash": "sha256-16nL6SOtBF7hAX/2m7F+qzK/cDAHw8o8bWLImC0N7rY=",
-        "ref": "externals/tramp",
-        "rev": "8e038b0dc1fc16acf26c1c4b549a7be3c86e8a45",
-        "revCount": 94,
-        "type": "git",
-        "url": "https://git.savannah.gnu.org/git/tramp.git"
+        "lastModified": 1777507874,
+        "narHash": "sha256-YViwkk9nlgzrUOosCdm/x/wqNfw1wn7UQLPgv74hozY=",
+        "owner": "emacs-straight",
+        "repo": "tramp",
+        "rev": "0e8d05b0fb183d9245aa44f4e2ce2b76ed2b0cd1",
+        "type": "github"
       },
       "original": {
-        "ref": "externals/tramp",
-        "type": "git",
-        "url": "https://git.savannah.gnu.org/git/tramp.git"
+        "owner": "emacs-straight",
+        "ref": "master",
+        "repo": "tramp",
+        "type": "github"
+      }
+    },
+    "trie": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1697360670,
+        "narHash": "sha256-FpkdWXrrgFEF/NHepkINHIlpYI72M+DaJwBg3r9GPMQ=",
+        "type": "tarball",
+        "url": "https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/gnu/trie-0.6.tar"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://raw.githubusercontent.com/d12frosted/elpa-mirror/master/gnu/trie-0.6.tar"
       }
     },
     "undo-tree": {
@@ -266,11 +379,11 @@
     "vertico": {
       "flake": false,
       "locked": {
-        "lastModified": 1738580141,
-        "narHash": "sha256-nyBJ8PN374LDplv7yrUExi0T4RhXgGZJruzR3C0aFeg=",
+        "lastModified": 1778096464,
+        "narHash": "sha256-Z+Hpv6hMqldmGysdu3gcfltk+5HjTH0/bSIieLpjWOM=",
         "owner": "minad",
         "repo": "vertico",
-        "rev": "e69ef62ffa4bc42dd42437881c251ecdcae0e0c5",
+        "rev": "12799edfb6bf8de2b060d231dcefd9d9afb930b4",
         "type": "github"
       },
       "original": {
@@ -282,11 +395,11 @@
     "with-editor": {
       "flake": false,
       "locked": {
-        "lastModified": 1733062747,
-        "narHash": "sha256-2vOaqiJsOapTRRIXwTg5j3jaAauLly7OJRtGDIzGQUA=",
+        "lastModified": 1778051858,
+        "narHash": "sha256-WOS00c1lIIkfpa5/oQsPgsy4HY+R8tZ8ZfY3/NWACyo=",
         "owner": "magit",
         "repo": "with-editor",
-        "rev": "ca902ae02972bdd6919a902be2593d8cb6bd991b",
+        "rev": "f8f56876966e17566e129df183c46a26da10b04a",
         "type": "github"
       },
       "original": {
